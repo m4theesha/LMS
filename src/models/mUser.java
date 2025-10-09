@@ -158,6 +158,23 @@ public class mUser {
         }
     }
 
+    public static java.util.List<String> searchEmails(String query) {
+        java.util.List<String> emails = new java.util.ArrayList<>();
+        String sql = "SELECT email FROM users WHERE email LIKE ? LIMIT 5";
+        try{
+            Connection conn = DBCP.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setString(1, "%" + query + "%");
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                emails.add(rs.getString("email"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return emails;
+    }
+
     public int getId() {
         return id;
     }
