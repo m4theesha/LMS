@@ -3,6 +3,7 @@ package models;
 import utils.DBCP;
 
 import java.sql.*;
+import java.util.*;
 import java.util.prefs.Preferences;
 import org.mindrot.jbcrypt.BCrypt;
 
@@ -109,8 +110,8 @@ public class mUser {
         }
     }
 
-    public boolean updateUser(String name, String email, String pass, String role, int uid) {
-        String query = "UPDATE users set name = ?, email = ?, role = ? WHERE uid = ?";
+    public boolean updateUser(String name, String email, String role, String sEmail) {
+        String query = "UPDATE users set name = ?, email = ?, role = ? WHERE email = ?";
 
         try{
             Connection conn = DBCP.getConnection();
@@ -119,7 +120,7 @@ public class mUser {
             stmt.setString(1, name);
             stmt.setString(2, email);
             stmt.setString(3, role);
-            stmt.setInt(4, uid);
+            stmt.setString(4, sEmail);
             //return if the execution is success ✅ of failed ❌
             return stmt.executeUpdate() == 1;
         } catch (SQLException e) {
@@ -158,21 +159,40 @@ public class mUser {
         }
     }
 
-    public static java.util.List<String> searchEmails(String query) {
-        java.util.List<String> emails = new java.util.ArrayList<>();
-        String sql = "SELECT email FROM users WHERE email LIKE ? LIMIT 5";
-        try{
+    public Map<String, String> getUserDataByEmail(String email) {
+        Map<String, String> data = new HashMap();
+        String query = "SELECT name, email, role FROM users WHERE email = ?";
+
+        try {
             Connection conn = DBCP.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql);
-            stmt.setString(1, "%" + query + "%");
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setString(1, email);
+
             ResultSet rs = stmt.executeQuery();
-            while (rs.next()) {
-                emails.add(rs.getString("email"));
+
+            if (rs.next()) {
+                //if the db returned data 📃
+                data.put("return", "true");
+                data.put("name", rs.getString("name"));
+                data.put("email", rs.getString("email"));
+                data.put("role", rs.getString("role"));
+                //close the connection to the db
+                stmt.close();
+                rs.close();
+                conn.close();
+
+                return data;
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+            stmt.close();
+            rs.close();
+            conn.close();
+
+            data.put("return", "false");
+            return data;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
-        return emails;
     }
 
     public int getId() {
