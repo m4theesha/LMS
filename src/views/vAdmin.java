@@ -8,10 +8,11 @@ public class vAdmin extends JFrame {
     public JLabel txtTotStu;
     public JLabel txtTotCourse;
     public JLabel txtAvgStuPerCourse;
-    private JButton addUserButton;
-    private JButton updateUserButton;
-    private JButton deleteUserButton;
+    public JButton addUserButton;
+    public JButton updateUserButton;
+    public JButton deleteUserButton;
     public JButton btnLogout;
+    public JButton changePassButton;
 
     public vAdmin() {
         setTitle("Admin");
