@@ -143,15 +143,16 @@ public class mUser {
         }
     }
 
-    public boolean changePass(String pass, int uid) {
-        String query = "UPDATE users set pass = ? WHERE uid = ?";
+    public boolean changePass(String email, String pass) {
+        String query = "UPDATE users set pass = ? WHERE email = ?";
+        String hashedPass = BCrypt.hashpw(pass, BCrypt.gensalt(12));
 
         try{
             Connection conn = DBCP.getConnection();
             PreparedStatement stmt = conn.prepareStatement(query);
 
-            stmt.setString(1, pass);
-            stmt.setInt(2, uid);
+            stmt.setString(1, hashedPass);
+            stmt.setString(2, email);
             //return if the execution is success ✅ of failed ❌
             return stmt.executeUpdate() == 1;
         } catch (SQLException e) {
@@ -160,7 +161,7 @@ public class mUser {
     }
 
     public Map<String, String> getUserDataByEmail(String email) {
-        Map<String, String> data = new HashMap();
+        Map<String, String> data = new HashMap<>();
         String query = "SELECT name, email, role FROM users WHERE email = ?";
 
         try {
