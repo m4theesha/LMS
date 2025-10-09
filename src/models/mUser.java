@@ -128,14 +128,14 @@ public class mUser {
         }
     }
 
-    public boolean deleteUser(int uid) {
-        String query = "DELETE FROM users WHERE uid = ?";
+    public boolean deleteUser(String email) {
+        String query = "DELETE FROM users WHERE email = ?";
 
         try{
             Connection conn = DBCP.getConnection();
             PreparedStatement stmt = conn.prepareStatement(query);
 
-            stmt.setInt(1, uid);
+            stmt.setString(1, email);
             //return if the execution is success ✅ of failed ❌
             return stmt.executeUpdate() == 1;
         } catch (SQLException e) {
