@@ -13,6 +13,7 @@ public class vAdmin extends JFrame {
     public JButton deleteUserButton;
     public JButton btnLogout;
     public JButton changePassButton;
+    private JButton viewCoursesButton;
 
     public vAdmin() {
         setTitle("Admin");

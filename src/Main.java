@@ -1,5 +1,5 @@
 import com.formdev.flatlaf.FlatLightLaf;
-import controllers.cUser;
+import controllers.cLogin;
 
 import javax.swing.*;
 
@@ -12,6 +12,6 @@ public class Main {
             e.printStackTrace();
 
         }
-        cUser loginController = new cUser();
+        cLogin loginController = new cLogin();
     }
 }
