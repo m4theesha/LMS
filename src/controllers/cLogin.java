@@ -8,24 +8,24 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.prefs.Preferences;
 
-public class cUser {
-    private final vLogin view = new vLogin();
-    private final mUser model = new mUser();
+public class cLogin {
+    private final vLogin loginView = new vLogin();
+    private final mUser userModel = new mUser();
 
     Preferences prefs = Preferences.userRoot().node("LMS");
 
-    public cUser() {
+    public cLogin() {
 
         String rememberedEmail = prefs.get("email", null);
 
-        if (rememberedEmail != null && model.checkUser(rememberedEmail)) {
+        if (rememberedEmail != null && userModel.checkUser(rememberedEmail)) {
             remembered();
             return;
         }
 
-        view.setVisible(true);
+        loginView.setVisible(true);
         //listen for the login button click 👆 event
-        this.view.btnLogin.addActionListener(new ActionListener() {
+        this.loginView.btnLogin.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 login();
@@ -37,36 +37,36 @@ public class cUser {
         String rememberedEmail = prefs.get("email", null);
 
         if (rememberedEmail != null) {
-            switch (model.getRole()) {
+            switch (userModel.getRole()) {
                 case "admin" :
                     cAdmin admin = new cAdmin();
-                    this.view.dispose();
+                    this.loginView.dispose();
                     break;
                 case "lecturer" :
-                    JOptionPane.showMessageDialog(view, "Successfully logged in as lecturer");
+                    JOptionPane.showMessageDialog(loginView, "Successfully logged in as lecturer");
                     break;
                 case "student" :
-                    JOptionPane.showMessageDialog(view, "Successfully logged in as student");
+                    JOptionPane.showMessageDialog(loginView, "Successfully logged in as student");
                     break;
                 default :
-                    JOptionPane.showMessageDialog(view, "An error occurred, please try again");
+                    JOptionPane.showMessageDialog(loginView, "An error occurred, please try again");
             }
         }
     }
 
     private void login() {
-        String email = view.txtEmail.getText();
-        String pass = view.txtPass.getText();
-        boolean remember = view.checkRememberMe.isSelected();
+        String email = loginView.txtEmail.getText();
+        String pass = loginView.txtPass.getText();
+        boolean remember = loginView.checkRememberMe.isSelected();
 
         if (email.isEmpty() || pass.isEmpty()) {
-            JOptionPane.showMessageDialog(view, "Please fill all the fields");
+            JOptionPane.showMessageDialog(loginView, "Please fill all the fields");
             return;
         }
 
         //try to authenticate 🔑 user and return if it fails ❌ else continue the program
-        if (!model.auth(email, pass)) {
-            JOptionPane.showMessageDialog(view, "Login Failed");
+        if (!userModel.auth(email, pass)) {
+            JOptionPane.showMessageDialog(loginView, "Login Failed");
             return;
         }
 
@@ -76,19 +76,19 @@ public class cUser {
             prefs.remove("email");
         }
         //if a user exists with the given creds ✅
-        switch (model.getRole()) {
+        switch (userModel.getRole()) {
             case "admin" :
                 cAdmin admin = new cAdmin();
-                this.view.dispose();
+                this.loginView.dispose();
                 break;
             case "lecturer" :
-                JOptionPane.showMessageDialog(view, "Successfully logged in as lecturer");
+                JOptionPane.showMessageDialog(loginView, "Successfully logged in as lecturer");
                 break;
             case "student" :
-                JOptionPane.showMessageDialog(view, "Successfully logged in as student");
+                JOptionPane.showMessageDialog(loginView, "Successfully logged in as student");
                 break;
             default :
-                JOptionPane.showMessageDialog(view, "An error occurred, please try again");
+                JOptionPane.showMessageDialog(loginView, "An error occurred, please try again");
         }
     }
 }
