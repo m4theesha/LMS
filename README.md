@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This is a incomplete project!
+
 # Learning Management System
 > This is a simple learning management system built in Java as part of a university project.
 
